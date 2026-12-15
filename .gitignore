@@ -18,6 +18,10 @@ __pycache__/
 .ipynb_checkpoints/
 .env
 
+# Local reference guides (keep locally, do not push to GitHub)
+PANDUAN_KELOMPOK_UAS_KID.md
+UAS_Guidelines_Data_Security_and_Integrity_2026_2027.pdf
+
 # OS files (Windows & macOS)
 .DS_Store
 Thumbs.db
