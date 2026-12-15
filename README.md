@@ -1,41 +1,71 @@
-# Confidential Document Sending System (UAS KID)
+<div align="center">
+  <h1>confidental-doc-sending</h1>
+  <p><strong>Confidential Document Sending System with Applied Cryptography</strong></p>
 
-Final project for **Data Security and Integrity (Keamanan dan Integritas Data)**, Odd Semester 2026/2027, S-1 Sains Data, Universitas Negeri Surabaya.
+  <p align="center">
+    <img src="https://img.shields.io/badge/Course-Data_Security_%26_Integrity-blue?style=flat-square" alt="Course">
+    <img src="https://img.shields.io/badge/Group-6-0A66C2?style=flat-square" alt="Group 6">
+    <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+">
+    <img src="https://img.shields.io/badge/Status-In_Progress-yellow?style=flat-square" alt="Status">
+  </p>
 
-This repository implements a small cryptographic workflow for sending confidential documents securely and testing it against five attack scenarios.
+  <p align="center">
+    A Python-based cryptographic workflow for encrypting, hashing, signing, and verifying confidential documents, tested against five attack scenarios for the Data Security and Integrity final project at S-1 Sains Data, Universitas Negeri Surabaya (Odd Semester 2026/2027).
+  </p>
+</div>
 
-## Group Information
+## Team Members (Group 6)
 
-- **Group:** `Group_X` *(update with your group number)*
-- **Members:**
-  1. *(Name — NIM)*
-  2. *(Name — NIM)*
-  3. *(Name — NIM)*
+| No | Name | Student ID (NIM) |
+|---|---|---|
+| 1 | Rava Dwi Andika | `25031554039` |
+| 2 | Welfee Putri Sukardi | `25031554205` |
+| 3 | Tabrizzi Aqlia | `25031554008` |
 
-## Cryptographic Primitives
+## Tech Stack
 
-| Primitive | Key Type | Security Property | Role |
-|---|---|---|---|
-| **AES-GCM** | Symmetric | Confidentiality & integrity | Encrypts document content |
-| **SHA-256** | Keyless | Integrity | Generates document fingerprints |
-| **Ed25519** | Asymmetric | Authentication & non-repudiation | Signs and verifies documents in the notebook |
-| **OpenPGP** | Asymmetric + symmetric | Confidentiality & authentication | Encrypts and signs the final PDF report sent to the lecturer |
+![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54)
+![Jupyter](https://img.shields.io/badge/jupyter-%23FA0F00.svg?style=for-the-badge&logo=jupyter&logoColor=white)
+![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=for-the-badge&logo=pandas&logoColor=white)
+![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white)
 
-## Repository Contents
+Core Python libraries declared in [requirements.txt](requirements.txt):
 
-- `UAS_KID_Notebook_EN.ipynb` — Main Jupyter notebook containing Parts A–I (hashing, encryption, signing, verifier, document package, attack scenarios, and optional challenges).
-- `kunci_publik_dosen_KID.asc` — Lecturer's OpenPGP public key for encrypting the final report.
-- `PANDUAN_KELOMPOK_UAS_KID.md` — Internal step-by-step workflow guide for team members (Windows & macOS).
-- `requirements.txt` — Python dependencies.
-- `.gitignore` — Excludes `private_key.pem`, `*.enc`, `*.pkg`, and other sensitive or temporary files.
-- `public_key_Group_X.pem` — *(To be added after Part C)* Group Ed25519 public key.
-- `public_key_openpgp_Group_X.asc` — *(To be added after Part H)* Group OpenPGP public key.
+- `cryptography` for AES-GCM authenticated encryption and Ed25519 digital signatures
+- `hashlib` (Python standard library) for SHA-256 document fingerprinting
+- `dilithium-py` for optional post-quantum ML-DSA signature benchmarking
+- `pandas` and `jupyter` for tabular output and notebook execution
 
-> **Security note:** Never commit `private_key.pem`, OpenPGP secret keys, or key passphrases to this repository.
+## System Pipeline
 
-## Setup (Windows & macOS)
+The notebook implements document protection across five stages:
 
-Requires **Python 3.10+**. You can also run the notebook directly in Google Colab.
+1. **Document Fingerprinting (SHA-256):** Computes a keyless SHA-256 digest for each test file (`.txt`, `.csv`, `.pdf`) to detect content modification.
+2. **Authenticated Encryption (AES-GCM):** Encrypts each file using a 256-bit symmetric key and a fresh 12-byte random nonce, binding confidentiality with an authentication tag.
+3. **Digital Signatures (Ed25519):** Generates an asymmetric key pair so the sender signs files with a local private key while recipients verify authenticity using only the published `.pem` public key.
+4. **Combined Document Package:** Combines encryption and signing into `send_package` and `open_package` routines so a single package guarantees both secrecy and origin verification.
+5. **Final Report Delivery (OpenPGP):** Encrypts the final PDF report with the lecturer's OpenPGP public key ([kunci_publik_dosen_KID.asc](kunci_publik_dosen_KID.asc)) and signs it with the group's OpenPGP private key prior to email submission.
+
+## Repository Structure
+
+```text
+confidental-doc-sending/
+├── .gitattributes                # Enforces LF line endings across Windows and macOS
+├── .gitignore                    # Excludes private keys, encrypted outputs, and local environments
+├── README.md                     # Project overview, setup instructions, and scenario tracker
+├── UAS_KID_Notebook_EN.ipynb     # Main notebook covering Parts A through I
+├── kunci_publik_dosen_KID.asc    # Lecturer's OpenPGP public key for final report encryption
+└── requirements.txt              # Python dependencies
+```
+
+Planned public key artifacts to be added once generated:
+
+- `public_key_Group_6.pem` (Ed25519 public key from Part C)
+- `public_key_openpgp_Group_6.asc` (OpenPGP public key exported in Part H)
+
+## Setup and Usage
+
+Requires **Python 3.10+** and **Git 2.29+** (this repository uses Git's SHA-256 object format). You can also upload [UAS_KID_Notebook_EN.ipynb](UAS_KID_Notebook_EN.ipynb) directly to Google Colab.
 
 ### Windows (PowerShell)
 
@@ -58,16 +88,30 @@ pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-Open `UAS_KID_Notebook_EN.ipynb` in VS Code or run `jupyter notebook` and select the `.venv` Python kernel.
+### Running the Notebook
 
-## Attack Scenarios Summary
+Open [UAS_KID_Notebook_EN.ipynb](UAS_KID_Notebook_EN.ipynb) in VS Code with the Python and Jupyter extensions enabled, or launch Jupyter locally:
 
-*(Update this table after completing Part F in the notebook.)*
+```bash
+jupyter notebook UAS_KID_Notebook_EN.ipynb
+```
 
-| Code | Attack Scenario | Expected Outcome | Status |
+Select the `.venv` interpreter as the kernel and execute the cells sequentially from top to bottom.
+
+## Attack Scenarios Tracker
+
+Update the status and observed results after completing Parts B, D, and F in [UAS_KID_Notebook_EN.ipynb](UAS_KID_Notebook_EN.ipynb).
+
+| Code | Attack Scenario | Expected Behavior | Status |
 |---|---|---|---|
-| 1 | Reading an encrypted file without the key | Content is unreadable | Pending |
-| 2 | Changing one byte of an encrypted file | Decryption fails (`InvalidTag`), tampering detected | Pending |
-| 3 | Changing a signed document | Signature verification fails | Pending |
-| 4 | Sending a document on behalf of another group | Verification with the real group's public key fails | Pending |
-| 5 | Changing a document and recomputing its hash | Hash-only check is fooled; signature verification still detects tampering | Pending |
+| 1 | Reading an encrypted file without the key | Ciphertext is unreadable | Pending |
+| 2 | Modifying one byte of an encrypted file | AES-GCM decryption fails with `InvalidTag` | Pending |
+| 3 | Modifying a signed document | Ed25519 signature verification fails | Pending |
+| 4 | Sending a document signed with another key pair | Verification against the group's public key fails | Pending |
+| 5 | Modifying a document and recomputing its SHA-256 hash | Hash-only check passes (fooled), while signature verification fails | Pending |
+
+## Security Guidelines
+
+- Never commit `private_key.pem`, OpenPGP secret keys, or key passphrases to Git.
+- Verify that [.gitignore](.gitignore) remains intact before staging new files.
+- Before encrypting the final report, verify the lecturer's OpenPGP key fingerprint (`9427 8645 31E9 6A90 354F 8C54 1DBE 118E AB88 6731`, `sabrina <sabrinaamelialevi@unesa.ac.id>`).
