@@ -1,0 +1,24 @@
+# Required by UAS KID Guidelines (Part G) - never commit private keys or encrypted artifacts
+private_key.pem
+*.enc
+*.pkg
+
+# OpenPGP secret keys & encrypted report deliverables
+*private*.asc
+*secret*.asc
+*secret*.gpg
+*.gpg
+*.pgp
+
+# Python & Jupyter
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+
+# OS files (Windows & macOS)
+.DS_Store
+Thumbs.db
+desktop.ini
