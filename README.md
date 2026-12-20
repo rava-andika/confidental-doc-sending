@@ -6,7 +6,7 @@
     <img src="https://img.shields.io/badge/Course-Data_Security_%26_Integrity-blue?style=flat-square" alt="Course">
     <img src="https://img.shields.io/badge/Group-6-0A66C2?style=flat-square" alt="Group 6">
     <img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+">
-    <img src="https://img.shields.io/badge/Status-In_Progress-yellow?style=flat-square" alt="Status">
+    <img src="https://img.shields.io/badge/Status-Completed-brightgreen?style=flat-square" alt="Status">
   </p>
 
   <p align="center">
@@ -43,8 +43,11 @@ The notebook implements document protection across five stages:
 1. **Document Fingerprinting (SHA-256):** Computes a keyless SHA-256 digest for each test file (`.txt`, `.csv`, `.pdf`) to detect content modification.
 2. **Authenticated Encryption (AES-GCM):** Encrypts each file using a 256-bit symmetric key and a fresh 12-byte random nonce, binding confidentiality with an authentication tag.
 3. **Digital Signatures (Ed25519):** Generates an asymmetric key pair so the sender signs files with a local private key while recipients verify authenticity using only the published `.pem` public key.
-4. **Combined Document Package:** Combines encryption and signing into `send_package` and `open_package` routines so a single package guarantees both secrecy and origin verification.
+4. **Combined Document Package (Encrypt-then-Sign):** Combines AES-GCM encryption and Ed25519 signing in `send_package` and `open_package` (encrypting first, then signing `nonce + ciphertext` so forged or tampered packages are rejected before decryption).
 5. **Final Report Delivery (OpenPGP):** Encrypts the final PDF report with the lecturer's OpenPGP public key ([kunci_publik_dosen_KID.asc](kunci_publik_dosen_KID.asc)) and signs it with the group's OpenPGP private key prior to email submission.
+6. **Optional Challenges (Part I):**
+   - **Document Version Blockchain:** Links document versions (`v1`–`v3`) via SHA-256 hash chaining (`compute_block_hash`, `add_version`, `is_chain_valid`) and detects tampering at the modified block.
+   - **Post-Quantum Signature Benchmark (ML-DSA-65 vs Ed25519):** Compares key sizes, signature sizes, and execution speed using `dilithium-py`.
 
 ## Repository Structure
 
@@ -100,15 +103,24 @@ Select the `.venv` interpreter as the kernel and execute the cells sequentially 
 
 ## Attack Scenarios Tracker
 
-Update the status and observed results after completing Parts B, D, and F in [UAS_KID_Notebook_EN.ipynb](UAS_KID_Notebook_EN.ipynb).
+Results observed in Part F of [UAS_KID_Notebook_EN.ipynb](UAS_KID_Notebook_EN.ipynb):
 
-| Code | Attack Scenario | Expected Behavior | Status |
+| Code | Attack Scenario | Observed Result | Status |
 |---|---|---|---|
-| 1 | Reading an encrypted file without the key | Ciphertext is unreadable | Pending |
-| 2 | Modifying one byte of an encrypted file | AES-GCM decryption fails with `InvalidTag` | Pending |
-| 3 | Modifying a signed document | Ed25519 signature verification fails | Pending |
-| 4 | Sending a document signed with another key pair | Verification against the group's public key fails | Pending |
-| 5 | Modifying a document and recomputing its SHA-256 hash | Hash-only check passes (fooled), while signature verification fails | Pending |
+| 1 | Reading an encrypted file without the key | Ciphertext unreadable without AES key | Passed |
+| 2 | Modifying one byte of an encrypted file | Decryption failed (`InvalidTag`) | Passed |
+| 3 | Modifying a signed document | Rejected (`valid=False`) by Ed25519 verifier | Passed |
+| 4 | Sending a document signed with another key pair | Rejected (`valid=False`) against Group 6 public key | Passed |
+| 5 | Modifying a document and recomputing its SHA-256 hash | Hash check fooled (`True`), while Ed25519 signature failed (`valid=False`) | Passed |
+
+## Post-Quantum Benchmark (Part I — Challenge 3)
+
+Measured in [UAS_KID_Notebook_EN.ipynb](UAS_KID_Notebook_EN.ipynb) on `dokumen_rahasia_perusahaan.txt`:
+
+| Algorithm | Public Key (B) | Private Key (B) | Signature (B) | Keygen (ms) | Sign (ms) | Verify (ms) |
+|---|---|---|---|---|---|---|
+| Ed25519 | 32 | 32 | 64 | 0.326 | 0.222 | 0.356 |
+| ML-DSA-65 | 1952 | 4032 | 3309 | 23.246 | 101.393 | 18.046 |
 
 ## Security Guidelines
 
