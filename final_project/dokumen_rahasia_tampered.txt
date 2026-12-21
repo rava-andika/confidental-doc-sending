@@ -1,0 +1,54 @@
+================================================================================
+                        DOKUMEN RAHASIA PERUSAHAAN (DUMMY)
+                     KLASIFIKASI: SANGAT RAHASIA / CONFIDENTIAL
+================================================================================
+
+Nomor Dokumen  : MEMO/FIN-SEC/2026/XII/042
+Tanggal        : 20 Desember 2026
+Dari           : Divisi Keamanan Informasi & Keuangan - PT Nusantara Data Sentosa
+Kepada         : Dewan Direksi & Tim Operasional Inti
+Perihal        : Ringkasan Proyek Akuisisi "Project Garuda" & Rotasi Kredensial Q4
+
+--------------------------------------------------------------------------------
+1. RINGKASAN EKSEKUTIF (DUMMY)
+--------------------------------------------------------------------------------
+Dokumen ini berisi informasi strategis dan sensitif terkait rencana akuisisi
+PT Siber Analitika Indonesia (kode proyek: Project Garuda) yang dijadwalkan
+akan diumumkan secara resmi pada kuartal pertama tahun 2027. Seluruh pihak yang
+menerima dokumen ini dilarang keras menyebarluaskan isi dokumen di luar kanal
+terenkripsi yang telah disetujui.
+
+- Nilai Valuasi Awal        : Rp 48.500.000.000 (Empat Puluh Delapan Miliar Lima Ratus Juta Rupiah)
+- Target Tanggal Penutupan  : 15 Februari 2027
+- Penasihat Hukum           : Konsultan Hukum Merdeka & Rekan
+
+--------------------------------------------------------------------------------
+2. DATA KEUANGAN INTERNAL Q4 2026 (SIMULASI)
+--------------------------------------------------------------------------------
+- Pendapatan Kotor Q4       : Rp 19.240.000.000
+- Laba Bersih Operasional   : Rp 4.810.000.000
+- Cadangan Dana Akuisisi    : Rp 15.000.000.000 (Rekening Escrow #9981-0023-DUMMY)
+
+--------------------------------------------------------------------------------
+3. JADWAL ROTASI KUNCI & AKSES SISTEM (DUMMY - BUKAN KREDENSIAL ASLI)
+--------------------------------------------------------------------------------
+Untuk menjaga kerahasiaan selama proses uji tuntas (due diligence), dilakukan
+pembaruan akses sementara bagi tim inti:
+
+- Endpoint Vault Internal   : https://vault-dummy.nusantaradata.local/v1/garuda
+- Token Sementara (Dummy)   : NDS-DUMMY-TOKEN-2026-9988-AABB-CCDD
+- Fingerprint Kunci PGP     : DUMMY 4A9F 81C2 77E0 331B 902D  65A1 B8F0 1122 3344 5566
+
+--------------------------------------------------------------------------------
+4. CATATAN INTEGRITAS & PENANGANAN DOKUMEN
+--------------------------------------------------------------------------------
+- Dokumen ini WAJIB dikirim menggunakan enkripsi asimetris (OpenPGP / AES-GCM)
+  dan disertai tanda tangan digital pengirim yang sah.
+- Jika hash SHA-256 dokumen tidak sesuai saat diterima, segera laporkan ke
+  Tim Security Operations Center (SOC) di soc-dummy@nusantaradata.local.
+
+================================================================================
+CATATAN: Seluruh data, angka, entitas, dan token dalam file ini adalah DUMMY
+untuk keperluan pengujian sistem keamanan & integritas data (UAS KID - Group 6).
+================================================================================
+ [tampered]
